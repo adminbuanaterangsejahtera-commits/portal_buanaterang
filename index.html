@@ -27,6 +27,9 @@
             left: 0;
         }
     </style>
+    <!-- Konfigurasi Aplikasi (PWA) -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0A2440">
 </head>
 <body>
 
@@ -43,6 +46,14 @@
         var fullUrl = baseScriptUrl + queryParams;
         document.getElementById("appFrame").src = fullUrl;
     </script>
-
+<!-- Mengaktifkan Service Worker -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js');
+            });
+        }
+    </script>
+    
 </body>
 </html>
