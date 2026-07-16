@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buana Terang Sejahtera - PAS</title>
+    <style>
+        body { 
+            margin: 0; 
+            padding: 0; 
+            overflow: hidden; 
+            background-color: #F3F6FA;
+        }
+        .iframe-container {
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            height: calc(100% + 50px); 
+            border: none;
+            margin-top: -45px; 
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="iframe-container">
+        <!-- FIX: Menambahkan allow="camera; geolocation; microphone" agar Iframe tidak memblokir hardware -->
+        <iframe id="appFrame" src="" allow="camera; geolocation; microphone"></iframe>
+    </div>
+
+    <script>
+        // --- GANTI TULISAN DI BAWAH INI DENGAN LINK GOOGLE SCRIPT ANDA ---
+        var baseScriptUrl = "https://script.google.com/macros/s/AKfycbztvRpRwfXOvQC8GO1Ai90acooiZPMox3TojWtM0O7jNv8n2qB1d5RSlZxk_FAndec/exec";
+        
+        var queryParams = window.location.search;
+        var fullUrl = baseScriptUrl + queryParams;
+        document.getElementById("appFrame").src = fullUrl;
+    </script>
+
+</body>
+</html>
